@@ -266,6 +266,7 @@ public class TicketWorkflow {
 - [Agent 进阶：上下文工程、记忆与多智能体](#/ai/agent-deep)：Agent 的状态机建模、记忆与评测
 - [分布式事务：Saga、TCC 与 Seata](#/distributed/transaction)：补偿与一致性
 - [案例：企业智能客服与知识库](#/ai/case-kb)：路由、工具与确认流程的综合应用
+- [AI Agent 笔记：从原理到落地](https://hhb97.github.io/agent-notes/)：Agent 核心循环、工具与 MCP、RAG、评测与安全的完整专题
 
 ## 面试追问
 

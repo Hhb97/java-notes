@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [ClickHouse, 用户行为分析, 漏斗, 留存, 路径分析, windowFunnel, retention, uniq, 近似计算, 采样, 窗口函数]
 summary: 用 ClickHouse 做用户行为与业务分析：事件明细表设计（宽表、排序键、列拆分）、PV/UV/DAU 等基础指标与近似去重（uniq 系列与精度权衡）、漏斗（windowFunnel）、留存（retention）、路径与会话分析（sequenceMatch、窗口函数）、分位数与 TopK、采样、Bitmap 人群圈选，以及实时看板的预聚合方案与常见坑。
 ---

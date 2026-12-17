@@ -111,7 +111,7 @@ Dubbo 官方把框架分为 10 层（自底向上），理解这张分层图就�
 <text class="tb" x="190" y="119" text-anchor="middle" dominant-baseline="middle">② Consumer Filter 链（监控/上下文/限流）</text>
 <rect class="b3" x="50" y="150" width="280" height="62" rx="8"/>
 <text class="tb" x="190" y="170" text-anchor="middle" dominant-baseline="middle">③ ClusterInvoker：容错策略</text>
-<text class="ts" x="190" y="192" text-anchor="middle">Directory 取列表 → Router 过滤 → LoadBalance 选一个</text>
+<text class="ts" x="190" y="192" text-anchor="middle">Directory 列表 → Router 过滤 → LoadBalance 选一个</text>
 <rect class="b1" x="50" y="224" width="280" height="38" rx="8"/>
 <text class="tb" x="190" y="243" text-anchor="middle" dominant-baseline="middle">④ DubboInvoker：序列化编码，获取长连接</text>
 <rect class="b5" x="50" y="274" width="280" height="50" rx="8"/>
@@ -177,8 +177,9 @@ Netty 是异步的，Dubbo 要提供“同步调用”的体验：
 <text class="tm" x="55" y="62" text-anchor="middle" dominant-baseline="middle">Magic</text>
 <text class="ts" x="55" y="82" text-anchor="middle">2B 0xdabb</text>
 <rect class="b3" x="90" y="40" width="130" height="56" rx="0"/>
-<text class="tm" x="155" y="62" text-anchor="middle" dominant-baseline="middle">Flag</text>
-<text class="ts" x="155" y="82" text-anchor="middle">1B Req/Resp·2way·Event·序列化ID</text>
+<text class="tm" x="155" y="56" text-anchor="middle" dominant-baseline="middle">Flag（1B）</text>
+<text class="ts" x="155" y="73" text-anchor="middle">Req/Resp · 2way</text>
+<text class="ts" x="155" y="88" text-anchor="middle">Event · 序列化 ID</text>
 <rect class="b3" x="220" y="40" width="80" height="56" rx="0"/>
 <text class="tm" x="260" y="62" text-anchor="middle" dominant-baseline="middle">Status</text>
 <text class="ts" x="260" y="82" text-anchor="middle">1B 响应状态</text>

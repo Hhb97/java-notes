@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [架构案例, 分布式调度, 定时任务, Cron, 防重复触发, 任务分片, 时间轮, misfire, XXL-JOB, Quartz, 幂等]
 summary: 以企业级分布式任务调度平台为例拆解：为什么单机定时任务在多实例下会出问题、调度中心与执行器的架构、如何保证同一任务同一时刻只触发一次（DB 行锁/SKIP LOCKED/选主/分片）、任务分片与路由策略、超时/重试/失败告警、幂等与错过触发（misfire）策略、任务依赖编排（DAG）、时间轮与海量延迟任务、与 XXL-JOB/Quartz/ElasticJob/K8s CronJob/Airflow 的选型。
 ---

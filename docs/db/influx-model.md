@@ -161,14 +161,14 @@ http_requests,service=order,code_class=2xx count=152i,latency_ms=12.3 1760250001
 <line class="l" x1="570" y1="70" x2="630" y2="70" marker-end="url(#arr)"/>
 <rect class="b2" x="400" y="150" width="170" height="56" rx="8"/>
 <text class="tb" x="485" y="172" text-anchor="middle" dominant-baseline="middle">TSI 索引</text>
-<text class="ts" x="485" y="192" text-anchor="middle">tag → series ID（磁盘 + mmap）</text>
+<text class="ts" x="485" y="192" text-anchor="middle">tag → series ID（mmap）</text>
 <rect class="bg" x="20" y="130" width="360" height="96" rx="10"/>
 <text class="th" x="36" y="154">读取路径</text>
 <text class="ts" x="36" y="176">① 用 TSI 按 measurement/tag 找到相关 series</text>
 <text class="ts" x="36" y="196">② 按时间范围定位 shard 与 TSM 块，解压读取</text>
 <text class="ts" x="36" y="216">③ 合并 Cache 中尚未落盘的最新点</text>
 <rect class="bg" x="20" y="246" width="760" height="82" rx="10"/>
-<text class="ts" x="36" y="270">• 压缩：时间戳用增量+RLE/simple8b；浮点用类似 Gorilla 的 XOR；整数/布尔/字符串各有编码，再叠加 snappy 等；常见压缩比数倍至十倍以上</text>
+<text class="ts" x="36" y="270">• 压缩：时间戳用增量+RLE/simple8b；浮点用类似 Gorilla 的 XOR；整数/布尔/字符串各有编码，再叠加 snappy；常见压缩比数倍至十倍以上</text>
 <text class="ts" x="36" y="290">• 崩溃恢复：重放 WAL 重建 Cache；TSM 文件不可变，写入安全，删除通过墓碑标记再由 compaction 清理</text>
 <text class="ts" x="36" y="310">• 乱序/历史补写：写入旧时间戳会进入对应旧 shard，可能触发旧数据 compaction，需避免大批量回填影响线上</text>
 <text class="ts" x="36" y="324">• 与 LSM-Tree、WAL 的通用原理对比见 文件系统与页缓存、MySQL redo/binlog</text>

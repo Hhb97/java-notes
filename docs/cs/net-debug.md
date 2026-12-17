@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [计算机网络, 容器网络, CNI, veth, bridge, VXLAN, iptables, IPVS, kube-proxy, tcpdump, Wireshark, 排障]
 summary: 容器与 K8s 网络的底层原理（network namespace、veth、bridge、Docker 端口映射的 DNAT、overlay/VXLAN 与 CNI 方案对比、Service 的 iptables/IPVS 转发、NodePort/源 IP 保留）与网络排障方法论：自上而下的分层定位流程、curl 分阶段耗时、tcpdump 过滤与读包、Wireshark 常用过滤器、ss/mtr/nc/dig 工具箱，以及典型故障案例。
 ---
@@ -27,7 +27,7 @@ summary: 容器与 K8s 网络的底层原理（network namespace、veth、bridge
 <rect class="b3" x="60" y="70" width="190" height="90" rx="10"/>
 <text class="th" x="76" y="94">容器 A 的 netns</text>
 <text class="ts" x="76" y="116">eth0 172.17.0.2</text>
-<text class="ts" x="76" y="136">独立的路由表 / iptables / 端口空间</text>
+<text class="ts" x="76" y="136">独立路由表 / iptables / 端口空间</text>
 <rect class="b3" x="300" y="70" width="190" height="90" rx="10"/>
 <text class="th" x="316" y="94">容器 B 的 netns</text>
 <text class="ts" x="316" y="116">eth0 172.17.0.3</text>
@@ -296,6 +296,10 @@ tcpdump -i any -nn 'icmp'                                               # ICMP�
 | K8s Service 不通不看 Endpoints | `kubectl get endpoints`、Pod readiness、label selector |
 | 容器内工具缺失无法排查 | 使用带网络工具的调试镜像（netshoot）/ `kubectl debug` 共享目标 Pod 的 netns |
 | 抓包文件含敏感数据随意传播 | 脱敏、加密、限期删除 |
+
+## 相关阅读
+
+- [网络笔记：协议到抓包](https://hhb97.github.io/network-notes/)：分层协议、路由、TCP/QUIC 与抓包排障的完整专题
 
 ## 面试追问
 

@@ -210,17 +210,17 @@ summary: 给每类 AI 模型画一张“性格画像”——它擅长什么、�
 <rect class="b3" x="380" y="40" width="100" height="70" rx="8"/>
 <text class="tb" x="430" y="62" text-anchor="middle" dominant-baseline="middle">④ 神经网络</text>
 <text class="ts" x="430" y="84" text-anchor="middle">PyTorch·训练</text>
-<rect class="b5" x="500" y="40" width="100" height="70" rx="8"/>
-<text class="tb" x="550" y="62" text-anchor="middle" dominant-baseline="middle">⑤ CNN/Transformer</text>
-<text class="ts" x="550" y="84" text-anchor="middle">图像·序列</text>
-<rect class="b2" x="620" y="40" width="140" height="70" rx="8"/>
-<text class="tb" x="690" y="62" text-anchor="middle" dominant-baseline="middle">⑥ LLM 与应用</text>
-<text class="ts" x="690" y="84" text-anchor="middle">RAG·Agent·微调</text>
+<rect class="b5" x="500" y="40" width="136" height="70" rx="8"/>
+<text class="tb" x="568" y="62" text-anchor="middle" dominant-baseline="middle">⑤ CNN/Transformer</text>
+<text class="ts" x="568" y="84" text-anchor="middle">图像·序列</text>
+<rect class="b2" x="652" y="40" width="108" height="70" rx="8"/>
+<text class="tb" x="706" y="62" text-anchor="middle" dominant-baseline="middle">⑥ LLM 与应用</text>
+<text class="ts" x="706" y="84" text-anchor="middle">RAG·Agent·微调</text>
 <line class="l" x1="120" y1="75" x2="140" y2="75" marker-end="url(#arr)"/>
 <line class="l" x1="240" y1="75" x2="260" y2="75" marker-end="url(#arr)"/>
 <line class="l" x1="360" y1="75" x2="380" y2="75" marker-end="url(#arr)"/>
 <line class="l" x1="480" y1="75" x2="500" y2="75" marker-end="url(#arr)"/>
-<line class="l" x1="600" y1="75" x2="620" y2="75" marker-end="url(#arr)"/>
+<line class="l" x1="636" y1="75" x2="652" y2="75" marker-end="url(#arr)"/>
 <rect class="bg" x="20" y="140" width="740" height="140" rx="12"/>
 <text class="th" x="36" y="164">每一步的“小目标”（动手比看书重要）</text>
 <text class="ts" x="36" y="190">① 能手算点积、矩阵乘、求导和梯度下降一步（就是本分类前五篇）</text>

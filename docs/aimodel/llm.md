@@ -45,7 +45,7 @@ summary: 把大语言模型讲明白：它本质是在做“下一个词预测�
 <rect class="b2" x="440" y="52" width="104" height="14" rx="2"/>
 <text class="ts" x="450" y="63" text-anchor="start">好 0.52</text>
 <rect class="b2" x="440" y="72" width="42" height="14" rx="2"/>
-<text class="ts" x="450" y="83" text-anchor="start">不错 0.21</text>
+<text class="ts" x="488" y="83" text-anchor="start">不错 0.21</text>
 <rect class="b3" x="440" y="92" width="16" height="14" rx="2"/>
 <text class="ts" x="462" y="103" text-anchor="start">热 0.08</text>
 <rect class="b3" x="440" y="112" width="10" height="14" rx="2"/>

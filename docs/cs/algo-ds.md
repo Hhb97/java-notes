@@ -119,7 +119,8 @@ class MinStack {
 <line class="l" x1="480" y1="63" x2="510" y2="63" marker-end="url(#arr)"/>
 <line class="l" x1="570" y1="63" x2="590" y2="63" marker-end="url(#arr)"/>
 <line class="l" x1="650" y1="63" x2="670" y2="63" marker-end="url(#arr)"/>
-<text class="ts" x="620" y="96" text-anchor="middle">拉链法：同桶元素串成链表（长度 ≥ 8 且表容量 ≥ 64 转红黑树）</text>
+<text class="ts" x="500" y="98" text-anchor="start">拉链法：同桶元素串成链表</text>
+<text class="ts" x="500" y="116" text-anchor="start">（长度 ≥ 8 且表容量 ≥ 64 转红黑树）</text>
 <rect class="bg" x="20" y="160" width="760" height="124" rx="10"/>
 <text class="th" x="36" y="184">关键点</text>
 <text class="ts" x="36" y="206">• 哈希函数：均匀分布、雪崩效应；HashMap 用 (h ^ h>>>16) 把高位混入低位，容量取 2 的幂用位与代替取模</text>

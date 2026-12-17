@@ -46,7 +46,7 @@ summary: 虚拟内存与内存管理：为什么需要虚拟地址、分页与�
 <line class="l" x1="335" y1="200" x2="335" y2="240" marker-end="url(#arr)"/>
 <text class="ts" x="345" y="226" text-anchor="start">有效位=0</text>
 <rect class="bg" x="460" y="220" width="320" height="100" rx="10"/>
-<text class="ts" x="474" y="242">• 合法但未加载：分配物理页，读磁盘/清零，更新页表后重试</text>
+<text class="ts" x="474" y="242">• 合法但未加载：分配物理页，读盘/清零，更新页表重试</text>
 <text class="ts" x="474" y="262">• 写时复制：复制页并改为可写</text>
 <text class="ts" x="474" y="282">• 非法访问：发 SIGSEGV（段错误），进程崩溃</text>
 <text class="ts" x="474" y="302">• 内存不足：先回收/换出别的页</text>
@@ -224,6 +224,10 @@ RSS vs VSZ：**VSZ（虚拟大小）远大于 RSS（常驻物理内存）是正�
 | mmap | Kafka 索引、RocketMQ CommitLog、Lucene |
 | 大页/NUMA | 数据库和大堆 JVM 调优 |
 | 页面置换 | LRU/LFU 缓存、Buffer Pool |
+
+## 相关阅读
+
+- [操作系统笔记：并发与资源](https://hhb97.github.io/os-notes/)：进程线程、调度、同步与死锁、内存与文件系统的完整专题
 
 ## 面试追问
 

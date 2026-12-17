@@ -212,15 +212,15 @@ CREATE TABLE paimon.dwd.dwd_order_wide (
 
 <figure class="fig">
 <svg viewBox="0 0 780 320" class="dg" role="img" aria-label="CUMULATE 窗口：窗口起点固定为当日零点，每 5 秒输出一次从零点到当前的累计结果，结果以主键 upsert 写入 Doris；端到端延迟由窗口步长、水印延迟与 Checkpoint 间隔叠加">
-<line class="l" x1="30" y1="90" x2="750" y2="90" marker-end="url(#arr)"/>
-<text class="ts" x="30" y="116" text-anchor="start">00:00 当日零点</text>
-<rect class="b1" x="30" y="40" width="130" height="30" rx="4"/>
-<text class="tm" x="95" y="55" text-anchor="middle" dominant-baseline="middle">[00:00, 00:00:05)</text>
-<rect class="b1" x="30" y="44" width="260" height="22" rx="4"/>
-<text class="tm" x="160" y="55" text-anchor="middle" dominant-baseline="middle">[00:00, 00:00:10)</text>
-<rect class="b3" x="30" y="48" width="390" height="14" rx="4"/>
-<text class="tm" x="225" y="55" text-anchor="middle" dominant-baseline="middle">[00:00, 00:00:15)</text>
-<text class="ts" x="450" y="56" text-anchor="start">… 每个步长输出一次“从零点到此刻”的累计结果</text>
+<rect class="b1" x="30" y="16" width="130" height="24" rx="4"/>
+<text class="tm" x="36" y="28" text-anchor="start" dominant-baseline="middle">[00:00, 00:00:05)</text>
+<rect class="b1" x="30" y="44" width="260" height="24" rx="4"/>
+<text class="tm" x="36" y="56" text-anchor="start" dominant-baseline="middle">[00:00, 00:00:10)</text>
+<rect class="b3" x="30" y="72" width="390" height="24" rx="4"/>
+<text class="tm" x="36" y="84" text-anchor="start" dominant-baseline="middle">[00:00, 00:00:15)</text>
+<text class="ts" x="440" y="88" text-anchor="start">… 每个步长输出一次“从零点到此刻”的累计结果</text>
+<line class="l" x1="30" y1="108" x2="750" y2="108" marker-end="url(#arr)"/>
+<text class="ts" x="30" y="128" text-anchor="start">00:00 当日零点</text>
 <text class="th" x="30" y="150">端到端延迟拆解（目标 P95 ≤ 20 s）</text>
 <rect class="b2" x="30" y="164" width="90" height="36" rx="4"/>
 <text class="ts" x="75" y="182" text-anchor="middle" dominant-baseline="middle">采集→Kafka</text>

@@ -238,6 +238,10 @@ tracepath 10.0.0.8                # 探测路径 MTU（pmtu 值）
 | IPv6 环境偶发慢 | AAAA 解析到不可达地址，回退 IPv4 前超时 | `curl -4/-6`、检查双栈监听与 DNS |
 | 日志服务看到的客户端 IP 全是网关 IP | NAT/代理改写源地址 | `X-Forwarded-For`、Proxy Protocol、`externalTrafficPolicy: Local` |
 
+## 相关阅读
+
+- [网络笔记：协议到抓包](https://hhb97.github.io/network-notes/)：分层协议、路由、TCP/QUIC 与抓包排障的完整专题
+
 ## 面试追问
 
 > [!QUESTION] 同一网段和跨网段通信有什么区别？ARP 在其中的作用？

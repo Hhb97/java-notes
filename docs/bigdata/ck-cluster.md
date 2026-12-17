@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [ClickHouse, 集群, 分片, 副本, Keeper, Distributed, 写入, 物化视图, Kafka引擎, 冷热分层, Java]
 summary: ClickHouse 的集群与工程实践：分片与副本的拓扑、ReplicatedMergeTree 的复制原理与 ClickHouse Keeper、Distributed 表的写入与查询路径及 GLOBAL JOIN、批量/异步写入与 Kafka 引擎和 Flink 接入、去重与幂等、物化视图实时预聚合、冷热分层与 TTL、查询优化与资源隔离、Java 接入、监控运维与常见坑。
 ---

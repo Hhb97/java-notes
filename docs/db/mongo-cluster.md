@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [MongoDB, 复制集, oplog, 选举, writeConcern, readConcern, 分片, 分片键, 事务, 变更流]
 summary: MongoDB 的高可用与扩展：复制集的 oplog 复制与选举、故障转移与回滚、写关注/读关注/读偏好的组合与一致性语义、因果一致性、多文档事务及其代价、分片集群架构（mongos、配置服务器、分片）、分片键选择（范围/哈希/复合）与热点、chunk 迁移与均衡器、跨分片查询、备份与运维要点和常见坑。
 ---
@@ -27,8 +27,8 @@ summary: MongoDB 的高可用与扩展：复制集的 oplog 复制与选举、�
 <rect class="b3" x="230" y="40" width="190" height="96" rx="12"/>
 <text class="th" x="246" y="64">Primary 主节点</text>
 <text class="ts" x="246" y="86">接收所有写入</text>
-<text class="ts" x="246" y="106">写数据 + 写 oplog（local.oplog.rs）</text>
-<text class="ts" x="246" y="124">oplog 是固定大小的 capped 集合</text>
+<text class="ts" x="246" y="106">写数据 + 写 oplog</text>
+<text class="ts" x="246" y="124">oplog：固定大小的 capped 集合</text>
 <rect class="b2" x="500" y="20" width="200" height="76" rx="12"/>
 <text class="th" x="516" y="44">Secondary 1</text>
 <text class="ts" x="516" y="66">拉取 oplog → 重放</text>

@@ -112,7 +112,7 @@ PostgreSQL 使用**逻辑复制槽**（`wal_level=logical`，见 [复制、高�
 <text class="ta" x="447" y="136" text-anchor="middle">高水位 HW</text>
 <text class="ts" x="447" y="214" text-anchor="middle">再记录 binlog 位点</text>
 <rect class="b5" x="130" y="228" width="324" height="34" rx="4"/>
-<text class="tb" x="292" y="245" text-anchor="middle" dominant-baseline="middle">读取 [LW, HW] 之间的 binlog，对快照数据做“修正”（合并）</text>
+<text class="tb" x="292" y="245" text-anchor="middle" dominant-baseline="middle">读 [LW, HW] 间 binlog，对快照数据“修正”（合并）</text>
 <text class="ts" x="380" y="288" text-anchor="middle">快照读期间发生的变更可能已被读到，也可能没有；用 [LW,HW] 的 binlog 对其按主键更新/删除，得到 HW 时刻的一致结果</text>
 <text class="ts" x="380" y="336" text-anchor="middle">③ 全部 Chunk 完成后，从最小 LW 开始读 binlog，并过滤已合并的部分</text>
 <text class="ts" x="380" y="318" text-anchor="middle">无需全局锁；Chunk 并行；以 Checkpoint 保存进度，失败从未完成的 Chunk 继续</text>
@@ -193,7 +193,8 @@ INSERT INTO paimon_orders SELECT * FROM orders_src;
 <line class="l" x1="320" y1="75" x2="350" y2="75" marker-end="url(#arr)"/>
 <line class="l" x1="470" y1="75" x2="500" y2="75" marker-end="url(#arr)"/>
 <line class="l" x1="620" y1="75" x2="650" y2="75" marker-end="url(#arr)"/>
-<text class="ts" x="380" y="154" text-anchor="middle">层间载体：Kafka（低延迟、仅最新）或 数据湖 Paimon/Iceberg（可重放、可更新、可 OLAP 查询）；计算引擎：Flink</text>
+<text class="ts" x="190" y="148" text-anchor="start">层间载体：Kafka（低延迟、仅最新）或 数据湖 Paimon/Iceberg</text>
+<text class="ts" x="190" y="166" text-anchor="start">（可重放、可更新、可 OLAP 查询）；计算引擎：Flink</text>
 <rect class="bg" x="20" y="180" width="360" height="110" rx="10"/>
 <text class="th" x="36" y="204">维度体系</text>
 <text class="ts" x="36" y="228">维表来源：MySQL 维度库 / CDC 同步到 HBase、Redis、Paimon</text>
@@ -331,6 +332,7 @@ INSERT INTO paimon_orders SELECT * FROM orders_src;
 ## 相关阅读
 
 - [Kafka 生态：Connect、Streams 与 Schema Registry](#/mw/kafka-ecosystem)：Connect 与 CDC 连接器的运维
+- [大数据笔记：Flink 到湖仓](https://hhb97.github.io/bigdata-notes/)：Flink 核心机制、状态与容错、数据湖与 OLAP 的完整专题
 
 ## 面试追问
 

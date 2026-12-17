@@ -26,7 +26,7 @@ summary: 讲解 Flink SQL 的动态表与 Changelog 模型、几类 Join（常�
 <text class="tm" x="270" y="88" text-anchor="middle">k | cnt</text>
 <text class="tm" x="270" y="108" text-anchor="middle">a | 2</text>
 <text class="tm" x="270" y="128" text-anchor="middle">b | 1</text>
-<text class="ts" x="270" y="154" text-anchor="middle">SELECT k,COUNT(*) GROUP BY k</text>
+<text class="ts" x="270" y="154" text-anchor="middle">COUNT(*) GROUP BY k</text>
 <rect class="b5" x="390" y="40" width="190" height="130" rx="10"/>
 <text class="tb" x="485" y="62" text-anchor="middle" dominant-baseline="middle">Changelog 流</text>
 <text class="tm" x="485" y="88" text-anchor="middle">+I (a,1)</text>
@@ -325,6 +325,10 @@ spec:
 | 升级后状态恢复失败 | uid 未固定；状态结构变更；Flink 版本不兼容 → 先在测试环境用 Savepoint 演练 |
 | SQL 结果重复/回撤异常 | 理解 Changelog；Sink 缺主键；Join/聚合产生更新而 Sink 只支持追加 |
 | 追历史数据压垮下游 | 限速、扩容下游、分批追赶 |
+
+## 相关阅读
+
+- [大数据笔记：Flink 到湖仓](https://hhb97.github.io/bigdata-notes/)：Flink 核心机制、状态与容错、数据湖与 OLAP 的完整专题
 
 ## 面试追问
 

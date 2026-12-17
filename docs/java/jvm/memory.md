@@ -416,6 +416,7 @@ int distance(int x, int y) {
 - [虚拟内存、分页与内存管理](#/cs/os-memory)：虚拟内存、RSS 与 OOMKilled 的系统视角
 - [线上调优与故障排查](#/java/jvm/tuning)：内存问题的线上排查
 - [Docker 容器化](#/infra/docker)：容器里的 JVM 内存参数
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
 
 ## 面试追问
 

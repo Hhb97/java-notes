@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [ClickHouse, OLAP, 列式存储, MergeTree, 稀疏索引, 跳数索引, 向量化, 压缩编码, Projection, Merge]
 summary: ClickHouse 为什么快：列式存储与向量化执行的原理、MergeTree 的 part/granule/稀疏主键/mark 文件如何协作实现数据跳过、排序键与分区的设计、跳数索引与 Projection、压缩编码与数据类型选择、后台 merge 与 mutation（轻量删除）、ReplacingMergeTree 与 FINAL 的语义，以及如何用 EXPLAIN 与 system 表验证查询是否真的“跳”了数据。
 ---

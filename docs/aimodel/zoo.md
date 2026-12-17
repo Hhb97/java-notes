@@ -27,13 +27,13 @@ summary: 一张“AI 模型地图”：按数据类型与任务梳理主要模�
 <text class="ts" x="36" y="68">树模型 XGBoost/LightGBM · 线性/逻辑回归 · MLP</text>
 <rect class="b3" x="400" y="20" width="360" height="70" rx="10"/>
 <text class="th" x="416" y="44">图像 / 视频</text>
-<text class="ts" x="416" y="68">CNN · Vision Transformer · 目标检测 YOLO · 扩散模型（生成）</text>
+<text class="ts" x="416" y="68">CNN · ViT · 目标检测 YOLO · 扩散模型（生成）</text>
 <rect class="b5" x="20" y="110" width="360" height="70" rx="10"/>
 <text class="th" x="36" y="134">文本 / 代码</text>
 <text class="ts" x="36" y="158">Transformer · 大语言模型 LLM · BERT 嵌入</text>
 <rect class="b2" x="400" y="110" width="360" height="70" rx="10"/>
 <text class="th" x="416" y="134">序列 / 时间序列 / 音频</text>
-<text class="ts" x="416" y="158">Transformer · LSTM/GRU · 一维 CNN · 状态空间模型（Mamba）</text>
+<text class="ts" x="416" y="158">Transformer · LSTM/GRU · 一维 CNN · 状态空间（Mamba）</text>
 <rect class="b4" x="20" y="200" width="360" height="70" rx="10"/>
 <text class="th" x="36" y="224">图结构（社交网络、分子、知识图谱）</text>
 <text class="ts" x="36" y="248">图神经网络 GNN · 知识图谱嵌入</text>

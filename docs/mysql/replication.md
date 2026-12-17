@@ -174,13 +174,13 @@ summary: 从 binlog 复制线程模型出发，讲清异步/半同步/MGR 的一
 <svg viewBox="0 0 740 240" class="dg" role="img" aria-label="主库故障切换的步骤流程">
 <rect class="b4" x="20" y="90" width="110" height="52" rx="8"/>
 <text class="tb" x="75" y="110" text-anchor="middle" dominant-baseline="middle">检测故障</text>
-<text class="ts" x="75" y="128" text-anchor="middle">多次探活 + 多节点投票</text>
+<text class="ts" x="75" y="128" text-anchor="middle">探活 + 多节点投票</text>
 <rect class="b3" x="170" y="90" width="110" height="52" rx="8"/>
 <text class="tb" x="225" y="110" text-anchor="middle" dominant-baseline="middle">隔离旧主</text>
 <text class="ts" x="225" y="128" text-anchor="middle">VIP 下线 / read_only</text>
 <rect class="b3" x="320" y="90" width="110" height="52" rx="8"/>
 <text class="tb" x="375" y="110" text-anchor="middle" dominant-baseline="middle">选新主</text>
-<text class="ts" x="375" y="128" text-anchor="middle">GTID 最全 + 延迟最小</text>
+<text class="ts" x="375" y="128" text-anchor="middle">GTID 最全、延迟小</text>
 <rect class="b3" x="470" y="90" width="110" height="52" rx="8"/>
 <text class="tb" x="525" y="110" text-anchor="middle" dominant-baseline="middle">追平并提升</text>
 <text class="ts" x="525" y="128" text-anchor="middle">回放完 relay log</text>

@@ -275,6 +275,10 @@ boss.shutdownGracefully(0, 5, TimeUnit.SECONDS).sync();
 
 在 Kubernetes 中需与 `preStop` 摘流、`terminationGracePeriodSeconds` 配合，见 [Kubernetes 核心概念](#/infra/k8s)。
 
+## 相关阅读
+
+- [Netty 笔记：网络编程到源码](https://hhb97.github.io/netty-notes/)：从 NIO、Reactor 线程模型、Pipeline 与 ByteBuf，到编解码、协议与源码的完整专题
+
 ## 面试追问
 
 > [!QUESTION] Netty 如何解决粘包和拆包？

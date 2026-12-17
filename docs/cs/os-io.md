@@ -261,6 +261,7 @@ try (FileChannel ch = FileChannel.open(path, READ, WRITE)) {
 ## 相关阅读
 
 - [案例：分布式对象存储](#/design/case-objectstore)：顺序追加、小文件合并与校验和在存储系统中的应用
+- [操作系统笔记：并发与资源](https://hhb97.github.io/os-notes/)：进程线程、调度、同步与死锁、内存与文件系统的完整专题
 
 ## 面试追问
 

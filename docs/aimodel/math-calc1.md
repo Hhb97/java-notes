@@ -53,7 +53,7 @@ summary: 零基础讲微积分在 AI 里最关键的部分：导数是“变化�
 <circle class="bf" cx="190" cy="215" r="5"/>
 <text class="ts" x="196" y="236" text-anchor="start">x = 1</text>
 <circle class="b3" cx="270" cy="150" r="5"/>
-<text class="ts" x="276" y="172" text-anchor="start">x = 1+h</text>
+<text class="ts" x="282" y="192" text-anchor="start">x = 1+h</text>
 <line class="ld" x1="150" y1="245" x2="310" y2="105"/>
 <text class="ts" x="316" y="100" text-anchor="start">割线（斜率 2+h）</text>
 <line class="la" x1="130" y1="262" x2="260" y2="168" marker-end="url(#arr-a)"/>
@@ -312,3 +312,7 @@ print(w.grad)                           # tensor(-0.1778)
 
 > [!QUESTION] 求 y=(3x+1)² 的导数，并说出你用了哪条规则。
 > 用链式法则：令 u=3x+1，则 dy/du=2u，du/dx=3，所以 dy/dx=6(3x+1)。
+
+## 相关阅读
+
+- [数学笔记：高数到概率](https://hhb97.github.io/math-notes/)：系统讲导数与积分、线性代数、概率，是本页数学部分的完整版

@@ -425,6 +425,7 @@ public void userEventTriggered(ChannelHandlerContext ctx, Object evt) throws Exc
 
 - [TCP 深入与 UDP/QUIC：重传、保活、RST 与内核调优](#/cs/net-tcp)：TCP_NODELAY 与保活
 - [文件系统、页缓存与零拷贝](#/cs/os-io)：零拷贝与页缓存
+- [Netty 笔记：网络编程到源码](https://hhb97.github.io/netty-notes/)：从 NIO、Reactor 线程模型、Pipeline 与 ByteBuf，到编解码、协议与源码的完整专题
 
 ## 面试追问
 

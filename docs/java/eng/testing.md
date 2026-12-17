@@ -121,7 +121,7 @@ class SlowTest { }
 <rect class="b5" x="450" y="20" width="130" height="90" rx="10"/>
 <text class="tb" x="515" y="44" text-anchor="middle" dominant-baseline="middle">MockHandler</text>
 <text class="ts" x="515" y="68" text-anchor="middle">① 记录调用（供 verify）</text>
-<text class="ts" x="515" y="86" text-anchor="middle">② 匹配桩 when/thenReturn</text>
+<text class="ts" x="515" y="86" text-anchor="middle">② 匹配 when 桩</text>
 <line class="l" x1="150" y1="65" x2="210" y2="65" marker-end="url(#arr)"/>
 <line class="l" x1="390" y1="65" x2="450" y2="65" marker-end="url(#arr)"/>
 <rect class="bg" x="20" y="150" width="700" height="80" rx="10"/>

@@ -96,11 +96,11 @@ try {
 <text class="tb" x="285" y="52" text-anchor="middle" dominant-baseline="middle">NioMessageUnsafe</text>
 <text class="ts" x="285" y="70" text-anchor="middle">read() → doReadMessages</text>
 <rect class="b1" x="400" y="30" width="150" height="56" rx="8"/>
-<text class="tb" x="475" y="52" text-anchor="middle" dominant-baseline="middle">accept() 得到 SocketChannel</text>
+<text class="tb" x="475" y="52" text-anchor="middle" dominant-baseline="middle">accept() 新连接</text>
 <text class="ts" x="475" y="70" text-anchor="middle">包装成 NioSocketChannel</text>
 <rect class="b5" x="590" y="30" width="130" height="56" rx="8"/>
 <text class="tb" x="655" y="52" text-anchor="middle" dominant-baseline="middle">pipeline.fire</text>
-<text class="ts" x="655" y="70" text-anchor="middle">ChannelRead(子Channel)</text>
+<text class="ts" x="655" y="70" text-anchor="middle">ChannelRead(子通道)</text>
 <line class="l" x1="170" y1="58" x2="210" y2="58" marker-end="url(#arr)"/>
 <line class="l" x1="360" y1="58" x2="400" y2="58" marker-end="url(#arr)"/>
 <line class="l" x1="550" y1="58" x2="590" y2="58" marker-end="url(#arr)"/>
@@ -296,6 +296,7 @@ pipeline.addLast(bizGroup, "biz", new MyBizHandler());      // 该 Handler 的�
 
 - [文件系统、页缓存与零拷贝](#/cs/os-io)：epoll、零拷贝与页缓存
 - [TCP 深入与 UDP/QUIC：重传、保活、RST 与内核调优](#/cs/net-tcp)：TCP 重传、Nagle 与保活
+- [Netty 笔记：网络编程到源码](https://hhb97.github.io/netty-notes/)：从 NIO、Reactor 线程模型、Pipeline 与 ByteBuf，到编解码、协议与源码的完整专题
 
 ## 面试追问
 

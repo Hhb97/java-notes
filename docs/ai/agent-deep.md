@@ -327,6 +327,7 @@ Agent 的失败往往发生在中间步骤。评测维度：
 - [工作流与 Agent 选型：编排模式与状态图](#/ai/agent-workflow)：五种编排模式与状态图运行时
 - [MCP 深入：协议、服务端开发与安全](#/ai/mcp-deep)：工具设计与安全治理
 - [评测体系实战：数据集、LLM 评审与回归门禁](#/ai/eval)：评测集与回归门禁
+- [AI Agent 笔记：从原理到落地](https://hhb97.github.io/agent-notes/)：Agent 核心循环、工具与 MCP、RAG、评测与安全的完整专题
 
 ## 面试追问
 

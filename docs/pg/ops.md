@@ -122,7 +122,7 @@ CREATE SUBSCRIPTION sub_orders CONNECTION 'host=src dbname=app user=repl' PUBLIC
 <text class="tb" x="380" y="43" text-anchor="middle" dominant-baseline="middle">应用（JDBC / 连接池）</text>
 <rect class="b3" x="260" y="96" width="240" height="46" rx="10"/>
 <text class="tb" x="380" y="112" text-anchor="middle" dominant-baseline="middle">HAProxy / VIP / PgBouncer</text>
-<text class="ts" x="380" y="130" text-anchor="middle">按 Patroni REST /primary /replica 健康检查路由</text>
+<text class="ts" x="380" y="130" text-anchor="middle">按 Patroni REST 健康检查路由</text>
 <line class="l" x1="380" y1="66" x2="380" y2="96" marker-end="url(#arr)"/>
 <rect class="b2" x="20" y="190" width="200" height="110" rx="12"/>
 <text class="th" x="120" y="214" text-anchor="middle">节点 1：Leader</text>

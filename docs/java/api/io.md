@@ -209,7 +209,7 @@ Linux 下普通文件读写都经过内核的 **page cache**：
 <text class="ts" x="635" y="88" text-anchor="middle">DMA</text>
 <text class="t" x="20" y="112">② mmap + write：3 次拷贝（2 DMA + 1 CPU），4 次上下文切换</text>
 <rect class="b3" x="320" y="122" width="110" height="28" rx="6"/>
-<text class="ts" x="375" y="136" text-anchor="middle" dominant-baseline="middle">用户态映射（共享页）</text>
+<text class="ts" x="375" y="136" text-anchor="middle" dominant-baseline="middle">用户态映射（共享）</text>
 <line class="ld" x1="320" y1="140" x2="270" y2="162"/>
 <rect class="b" x="20" y="156" width="80" height="36" rx="6"/>
 <text class="tb" x="60" y="174" text-anchor="middle" dominant-baseline="middle">磁盘</text>
