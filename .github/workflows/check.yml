@@ -16,3 +16,8 @@ jobs:
       # 校验页面登记、H1 与导航一致、SVG 规范、站内链接、孤儿页面，以及搜索索引是否最新
       - name: Check content
         run: python tools/check.py
+      # 图解文字是否伸出方块 / 视口、是否互相重叠（按浏览器实测拟合的估算，有容差）
+      - name: Check SVG layout
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/svgcheck.py docs
