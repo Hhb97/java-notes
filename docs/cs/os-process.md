@@ -285,6 +285,10 @@ BlockingQueue<Task> q = new ArrayBlockingQueue<>(1024);
 | CFS 带宽控制 | 容器 CPU limit 导致 throttling；JVM 的 `availableProcessors` |
 | 死锁条件 | 统一加锁顺序、`tryLock` 超时、数据库死锁重试 |
 
+## 相关阅读
+
+- [操作系统笔记：并发与资源](https://hhb97.github.io/os-notes/)：进程线程、调度、同步与死锁、内存与文件系统的完整专题
+
 ## 面试追问
 
 > [!QUESTION] 进程和线程的区别？为什么线程切换比进程切换快？

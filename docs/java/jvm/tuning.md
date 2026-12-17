@@ -223,6 +223,7 @@ Found one Java-level deadlock:
 - [链路追踪、日志与告警：OpenTelemetry、ELK 与 SLO](#/infra/obs-trace)：从指标到链路再到日志的排障漏斗
 - [虚拟内存、分页与内存管理](#/cs/os-memory)：内存、swap 与 OOM Killer
 - [Linux 线上排查](#/infra/linux)：主机侧排查命令
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
 
 ## 面试追问
 

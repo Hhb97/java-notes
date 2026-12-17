@@ -87,10 +87,10 @@ MQTT 的价值：**设备主动连接到云**（穿透 NAT 与防火墙），云
 <svg viewBox="0 0 740 250" class="dg" role="img" aria-label="MQTT 固定头：报文类型 4 位、标志 4 位、剩余长度变长编码 1 到 4 字节">
 <rect class="b1" x="20" y="40" width="200" height="56" rx="0"/>
 <text class="tb" x="120" y="60" text-anchor="middle" dominant-baseline="middle">报文类型 (4 bit)</text>
-<text class="tm" x="120" y="80" text-anchor="middle">1=CONNECT 3=PUBLISH 8=SUBSCRIBE…</text>
+<text class="tm" x="120" y="80" text-anchor="middle">1=CONNECT 3=PUBLISH…</text>
 <rect class="b3" x="220" y="40" width="160" height="56" rx="0"/>
 <text class="tb" x="300" y="60" text-anchor="middle" dominant-baseline="middle">标志 (4 bit)</text>
-<text class="tm" x="300" y="80" text-anchor="middle">PUBLISH: DUP|QoS|RETAIN</text>
+<text class="tm" x="300" y="80" text-anchor="middle">PUBLISH:DUP|QoS|RETAIN</text>
 <rect class="b2" x="380" y="40" width="200" height="56" rx="0"/>
 <text class="tb" x="480" y="60" text-anchor="middle" dominant-baseline="middle">剩余长度 (1~4 字节)</text>
 <text class="tm" x="480" y="80" text-anchor="middle">变长编码，最大 256MB</text>

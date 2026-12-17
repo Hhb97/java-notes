@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [CQRS, 事件溯源, Event Sourcing, 读模型, 投影, 快照, Axon, 最终一致]
 summary: CQRS（命令查询职责分离）与事件溯源（Event Sourcing）：为什么读写模型要分离、三个演进层次、读模型投影与最终一致的处理、事件溯源的存储/重放/快照/事件版本升级、与 Outbox 和 Kafka 的结合、适用场景与代价，附 Java 代码与账户示例。
 ---

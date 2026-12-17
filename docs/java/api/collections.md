@@ -61,7 +61,7 @@ summary: 从源码层面梳理 JDK 集合体系：底层结构、扩容策略、
 <rect class="b3" x="347" y="250" width="118" height="30" rx="6"/>
 <text class="tm" x="406" y="265" text-anchor="middle" dominant-baseline="middle">BlockingQueue</text>
 <text class="ts" x="25" y="310">灰底 = 接口；彩色 = 常用实现。LinkedList 同时实现 List 与 Deque；</text>
-<text class="ts" x="25" y="328">HashSet / LinkedHashSet / TreeSet 内部分别委托 HashMap / LinkedHashMap / TreeMap</text>
+<text class="ts" x="25" y="328">HashSet / LinkedHashSet / TreeSet 分别委托 HashMap / LinkedHashMap / TreeMap</text>
 <text class="ts" x="520" y="38">Map：独立体系，不继承 Collection</text>
 <rect class="b" x="520" y="96" width="140" height="34" rx="6"/>
 <text class="tb" x="590" y="113" text-anchor="middle" dominant-baseline="middle">Map</text>

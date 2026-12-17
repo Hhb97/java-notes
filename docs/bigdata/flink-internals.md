@@ -65,7 +65,7 @@ summary: 打开 Flink 的黑盒：从 StreamGraph 到 ExecutionGraph 的转换�
 <text class="tm" x="525" y="250" text-anchor="middle" dominant-baseline="middle">V2 [0/2]</text>
 <rect class="b" x="460" y="270" width="130" height="28" rx="6"/>
 <text class="tm" x="525" y="284" text-anchor="middle" dominant-baseline="middle">V2 [1/2]</text>
-<text class="ts" x="525" y="320" text-anchor="middle">全连接（keyBy）按 key 哈希分发</text>
+<text class="ts" x="525" y="320" text-anchor="middle">keyBy：按 key 哈希分发</text>
 <rect class="b4" x="650" y="20" width="110" height="320" rx="10"/>
 <text class="th" x="705" y="42" text-anchor="middle">物理 Task</text>
 <text class="ts" x="705" y="62" text-anchor="middle">部署到 Slot</text>
@@ -166,7 +166,7 @@ summary: 打开 Flink 的黑盒：从 StreamGraph 到 ExecutionGraph 的转换�
 <text class="ts" x="395" y="190" text-anchor="middle">信用 credit = 下游空闲 Buffer 数</text>
 <rect class="bg" x="20" y="262" width="740" height="84" rx="10"/>
 <text class="ts" x="390" y="284" text-anchor="middle">信用流控：上游只在对端有信用时发送；信用为 0 则 Buffer 在上游堆积，上游 ResultPartition 无可用 Buffer 时算子写不出去 → 被阻塞 = 反压</text>
-<text class="ts" x="390" y="306" text-anchor="middle">同一 TM 内的 Task 之间不走 Netty，直接传递 Buffer（本地通道）；Buffer Debloating 根据吞吐动态调整“飞行中”缓冲量，使 Checkpoint 对齐更快</text>
+<text class="ts" x="390" y="306" text-anchor="middle">同一 TM 内 Task 之间不走 Netty，直接传 Buffer；Buffer Debloating 动态调整“飞行中”缓冲量，让 Checkpoint 对齐更快</text>
 <text class="ts" x="390" y="328" text-anchor="middle">网络内存太小 → 高并行度下 Buffer 不够；太大 → 飞行数据多，Checkpoint 慢且恢复重放多</text>
 </svg>
 <figcaption>图 3：网络栈：Buffer、Netty 与基于信用的流控</figcaption>

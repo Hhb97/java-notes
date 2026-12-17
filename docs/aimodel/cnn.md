@@ -385,3 +385,5 @@ m.fc = nn.Linear(m.fc.in_features, 5)                      # 换成自己的 5 �
 
 - [MLP：神经元、多层感知机与反向传播](#/aimodel/mlp)：MLP 与反向传播
 - [训练神经网络：优化器、正则化与常见坑](#/aimodel/training)：训练技巧
+- [神经网络笔记与交互演示](https://hhb97.github.io/neural-networks/)：配有可交互的小实验，能直接拖动参数观察训练、卷积、注意力等过程
+

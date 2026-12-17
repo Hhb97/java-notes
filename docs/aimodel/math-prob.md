@@ -289,3 +289,5 @@ print(np.exp(losses.mean()))            # ≈ 10
 
 - [机器学习是什么：回归、分类与过拟合](#/aimodel/ml-intro)：概率在机器学习中的角色
 - [工程中的算法：布隆、一致性哈希、限流与 Top K](#/cs/algo-engineering)：HyperLogLog、布隆过滤器等概率结构
+- [数学笔记：高数到概率](https://hhb97.github.io/math-notes/)：系统讲导数与积分、线性代数、概率，是本页数学部分的完整版
+

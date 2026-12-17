@@ -402,3 +402,5 @@ print(np.prod(p), np.sum(np.log(p)))
 - [线性代数 1：向量与矩阵](#/aimodel/math-la1)：本分类线性代数线的“速成版”
 - [概率与信息论入门：损失函数从哪来](#/aimodel/math-prob)：交叉熵与概率
 - [MLP：神经元、多层感知机与反向传播](#/aimodel/mlp)：把本页的神经元搭成网络
+- [数学笔记：高数到概率](https://hhb97.github.io/math-notes/)：系统讲导数与积分、线性代数、概率，是本页数学部分的完整版
+

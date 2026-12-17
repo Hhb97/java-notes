@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [TiDB, 热点, AUTO_RANDOM, 数据迁移, DM, TiCDC, 选型, 慢查询, 大事务, Java]
 summary: TiDB 落地实战：写入热点成因与 AUTO_RANDOM/SHARD_ROW_ID_BITS/预切分、从 MySQL 迁移（评估、DM 全量增量、校验、切换与回退）、Java 应用适配（连接串、事务重试、大批量分批）、大事务与批量写、慢查询与执行计划调优、TiFlash 使用、监控与容量规划，以及“该不该用 TiDB”的选型决策。
 ---
@@ -29,8 +29,8 @@ TiDB 按 **Key 的范围**切 Region。若主键或索引**单调递增**（`AUT
 <rect class="b" x="40" y="62" width="60" height="34" rx="4"/>
 <rect class="b" x="106" y="62" width="60" height="34" rx="4"/>
 <rect class="b" x="172" y="62" width="60" height="34" rx="4"/>
-<rect class="b4" x="238" y="62" width="130" height="34" rx="4"/>
-<text class="ts" x="303" y="79" text-anchor="middle" dominant-baseline="middle">最后一个 Region ← 全部写入</text>
+<rect class="b4" x="236" y="62" width="148" height="34" rx="4"/>
+<text class="ts" x="310" y="79" text-anchor="middle" dominant-baseline="middle">最后 Region ← 全部写入</text>
 <text class="ts" x="40" y="124" text-anchor="start">id: 1,2,3 … 9999, 10000, 10001（持续递增）</text>
 <text class="ts" x="40" y="146" text-anchor="start">→ 单个 TiKV 的 CPU / 磁盘被打满</text>
 <text class="ts" x="40" y="166" text-anchor="start">→ 其余节点空闲，加机器也没用（Region 分裂后仍追着尾部）</text>
@@ -48,7 +48,7 @@ TiDB 按 **Key 的范围**切 Region。若主键或索引**单调递增**（`AUT
 <text class="ts" x="430" y="146" text-anchor="start">→ 多个 Region/多个 TiKV 并行写，线性扩展</text>
 <text class="ts" x="430" y="166" text-anchor="start">注意：ID 不再严格递增（不能依赖主键排序当时间序）</text>
 <rect class="bg" x="20" y="210" width="760" height="76" rx="10"/>
-<text class="ts" x="36" y="234">发现热点：Dashboard → Key Visualizer（热力图：亮线=热点 Key 范围）、Top SQL、PD 的热点 Region 监控、单个 TiKV 节点 CPU 明显高于其他</text>
+<text class="ts" x="36" y="234">发现热点：Dashboard → Key Visualizer（热力图亮线=热点）、Top SQL、PD 热点 Region 监控、某个 TiKV 的 CPU 明显偏高</text>
 <text class="ts" x="36" y="254">缓解：PD 会自动对热点 Region 做 load-based split 与 Leader 迁移，但对“连续追加”的模式效果有限，必须从表设计上消除</text>
 <text class="ts" x="36" y="274">读热点（某些 Key 被高频读）：用 Follower Read 分担、加缓存（Redis，见 Redis 缓存）、小表可设为缓存表 CACHED TABLE</text>
 </svg>
@@ -258,13 +258,13 @@ SELECT /*+ READ_FROM_STORAGE(TIFLASH[o]) */ channel, COUNT(*), SUM(amount_fen)
 <figure class="fig">
 <svg viewBox="0 0 800 330" class="dg" role="img" aria-label="选型决策：数据量小且单机能承载且延迟敏感时选 MySQL 或 PostgreSQL 单机主从；读多写少可用主从加缓存；写入量或数据量大到单机放不下，且分库分表已造成强烈痛苦，需要在线扩缩容、强一致分布式事务、HTAP 时选 TiDB；文档型灵活模式的场景选 MongoDB；纯分析场景选 OLAP 数据库">
 <rect class="b2" x="20" y="30" width="240" height="120" rx="12"/>
-<text class="th" x="36" y="54">单机 MySQL / PG（+主从、缓存）</text>
+<text class="th" x="36" y="54">单机 MySQL / PG（+主从）</text>
 <text class="ts" x="36" y="78">数据 < 几 TB，写入单机可承载</text>
 <text class="ts" x="36" y="98">延迟极敏感，团队运维能力有限</text>
 <text class="ts" x="36" y="118">✓ 最简单、最便宜、延迟最低</text>
 <text class="ts" x="36" y="138">先把索引/SQL/缓存/读写分离做好</text>
 <rect class="b3" x="280" y="30" width="240" height="120" rx="12"/>
-<text class="th" x="296" y="54">分库分表（ShardingSphere 等）</text>
+<text class="th" x="296" y="54">分库分表（ShardingSphere）</text>
 <text class="ts" x="296" y="78">规模大但分片键清晰稳定</text>
 <text class="ts" x="296" y="98">跨分片查询/事务少、可控</text>
 <text class="ts" x="296" y="118">✓ 沿用 MySQL 生态，成本可控</text>

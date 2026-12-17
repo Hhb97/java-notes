@@ -115,7 +115,7 @@ Spring Boot、Spring Cloud、Spring Cloud Alibaba 三者必须**配套**，不�
 <line class="l" x1="125" y1="84" x2="605" y2="84" marker-end="url(#arr)"/>
 <text class="ts" x="365" y="76" text-anchor="middle">① 长轮询：携带本地配置 MD5，超时 30s</text>
 <text class="ts" x="620" y="114" text-anchor="start">② 无变更：挂起请求</text>
-<text class="ta" x="620" y="134" text-anchor="start">③ 管理员发布新配置</text>
+<text class="ta" x="620" y="134" text-anchor="start">③ 发布新配置</text>
 <line class="la" x1="605" y1="160" x2="125" y2="160" marker-end="url(#arr-a)"/>
 <text class="ts" x="365" y="152" text-anchor="middle">④ 立即响应：返回变更的 dataId 列表</text>
 <line class="l" x1="125" y1="190" x2="605" y2="190" marker-end="url(#arr)"/>

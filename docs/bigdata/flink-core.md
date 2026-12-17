@@ -35,7 +35,7 @@ Flink 的突出优势：**事件时间语义、大状态管理、精确一次、
 <rect class="b3" x="190" y="20" width="250" height="110" rx="12"/>
 <text class="th" x="315" y="44" text-anchor="middle">JobManager（Master）</text>
 <text class="ts" x="315" y="68" text-anchor="middle">Dispatcher · ResourceManager</text>
-<text class="ts" x="315" y="88" text-anchor="middle">JobMaster：调度、Checkpoint 协调、故障恢复</text>
+<text class="ts" x="315" y="88" text-anchor="middle">JobMaster：调度、Checkpoint 协调、容错</text>
 <text class="ts" x="315" y="112" text-anchor="middle">HA：ZooKeeper / K8s 选主</text>
 <line class="l" x1="130" y1="45" x2="190" y2="45" marker-end="url(#arr)"/>
 <rect class="bg" x="20" y="160" width="720" height="190" rx="12"/>
@@ -311,6 +311,10 @@ public class TimeoutAlert extends KeyedProcessFunction<String, Event, Alert> {
 | 重放历史数据结果不一致 | 使用了处理时间 → 改事件时间 |
 | 数据倾斜 | 热点 key 集中在某个 SubTask → 两阶段聚合（加随机前缀预聚合再汇总），见 [Flink SQL、反压与性能调优](#/bigdata/flink-ops) |
 | 时区错位（日窗口差 8 小时） | 窗口对齐使用 UTC → 设置窗口 offset |
+
+## 相关阅读
+
+- [大数据笔记：Flink 到湖仓](https://hhb97.github.io/bigdata-notes/)：Flink 核心机制、状态与容错、数据湖与 OLAP 的完整专题
 
 ## 面试追问
 

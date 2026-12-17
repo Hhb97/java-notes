@@ -254,7 +254,7 @@ Spring Security 在 Servlet 容器里的入口是**一个过滤器**，再由它
 <rect class="b5" x="470" y="94" width="270" height="30" rx="6"/>
 <text class="ts" x="605" y="109" text-anchor="middle" dominant-baseline="middle">CsrfFilter / CorsFilter / HeaderWriterFilter</text>
 <rect class="b3" x="470" y="130" width="270" height="30" rx="6"/>
-<text class="ts" x="605" y="145" text-anchor="middle" dominant-baseline="middle">认证过滤器：UsernamePassword… / BearerToken…</text>
+<text class="ts" x="605" y="145" text-anchor="middle" dominant-baseline="middle">认证：UsernamePassword… / BearerToken…</text>
 <rect class="b3" x="470" y="166" width="270" height="30" rx="6"/>
 <text class="ts" x="605" y="181" text-anchor="middle" dominant-baseline="middle">自定义过滤器（如验证码、JWT 过滤）</text>
 <rect class="b4" x="470" y="202" width="270" height="30" rx="6"/>

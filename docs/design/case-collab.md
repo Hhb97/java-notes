@@ -58,7 +58,7 @@ summary: 在线协作文档（多人实时编辑）设计详解：协同的难�
 <text class="ts" x="565" y="148" text-anchor="middle">收到 A 的原始操作“位置 1 插入 X”</text>
 <text class="ts" x="565" y="170" text-anchor="middle">直接应用 → "AXB"</text>
 <rect class="b4" x="20" y="206" width="350" height="116" rx="8"/>
-<text class="th" x="32" y="226">结果：A = "AXC"，B = "AXB"，分叉且都不符合意图</text>
+<text class="th" x="32" y="226">结果：A="AXC"，B="AXB"，分叉且不符合意图</text>
 <text class="ts" x="195" y="252" text-anchor="middle">正确结果应是 "AXB"（插入 X，删除 C）</text>
 <text class="ts" x="195" y="274" text-anchor="middle">问题：位置索引在并发操作后失效，</text>
 <text class="ts" x="195" y="294" text-anchor="middle">“位置 2”指向的字符已经变了</text>

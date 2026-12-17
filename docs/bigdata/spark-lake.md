@@ -74,7 +74,7 @@ summary: 讲清 Hadoop/Spark 离线大数据体系的执行模型（RDD/DAG/Shuf
 <text class="th" x="36" y="224">层次关系</text>
 <text class="ts" x="36" y="248">Application → Job（每个 Action 一个）→ Stage（按宽依赖/Shuffle 切分）→ Task（一个分区一个，是调度的最小单位）</text>
 <text class="ts" x="36" y="270">窄依赖（map/filter）：分区间一对一，管道化在同一 Stage 内；宽依赖（groupBy/join/repartition）：需要 Shuffle，产生 Stage 边界</text>
-<text class="ts" x="36" y="292">Shuffle = 上游 Stage 把数据按 key 写到本地磁盘（Map 端），下游 Stage 通过网络拉取（Reduce 端）——磁盘 + 网络，是最大性能开销</text>
+<text class="ts" x="36" y="292">Shuffle = 上游 Stage 按 key 把数据写到本地磁盘（Map 端），下游 Stage 经网络拉取（Reduce 端）——磁盘 + 网络，开销最大</text>
 </svg>
 <figcaption>图 2：宽依赖（Shuffle）把作业切分成多个 Stage</figcaption>
 </figure>
@@ -202,11 +202,14 @@ ods_order_sync  →  dwd_order_detail  →  dws_shop_gmv_daily  →  ads_dashboa
 <line class="l" x1="250" y1="170" x2="160" y2="220" marker-end="url(#arr)"/>
 <line class="l" x1="300" y1="170" x2="320" y2="220" marker-end="url(#arr)"/>
 <rect class="b2" x="60" y="310" width="90" height="36" rx="6"/>
-<text class="tm" x="105" y="328" text-anchor="middle" dominant-baseline="middle">data-1.parquet</text>
+<text class="tm" x="105" y="322" text-anchor="middle" dominant-baseline="middle">data-1</text>
+<text class="tm" x="105" y="337" text-anchor="middle" dominant-baseline="middle">.parquet</text>
 <rect class="b2" x="160" y="310" width="90" height="36" rx="6"/>
-<text class="tm" x="205" y="328" text-anchor="middle" dominant-baseline="middle">data-2.parquet</text>
+<text class="tm" x="205" y="322" text-anchor="middle" dominant-baseline="middle">data-2</text>
+<text class="tm" x="205" y="337" text-anchor="middle" dominant-baseline="middle">.parquet</text>
 <rect class="b2" x="260" y="310" width="90" height="36" rx="6"/>
-<text class="tm" x="305" y="328" text-anchor="middle" dominant-baseline="middle">data-3.parquet</text>
+<text class="tm" x="305" y="322" text-anchor="middle" dominant-baseline="middle">data-3</text>
+<text class="tm" x="305" y="337" text-anchor="middle" dominant-baseline="middle">.parquet</text>
 <line class="l" x1="130" y1="270" x2="105" y2="310" marker-end="url(#arr)"/>
 <line class="l" x1="190" y1="270" x2="205" y2="310" marker-end="url(#arr)"/>
 <line class="l" x1="320" y1="270" x2="305" y2="310" marker-end="url(#arr)"/>
@@ -407,6 +410,10 @@ SELECT shop_id, SUM(amount) FROM paimon.dw.orders /*+ OPTIONS('scan.mode'='lates
 | 离线任务重跑数据重复 | 非幂等写入 → `INSERT OVERWRITE` 分区覆盖或主键 upsert |
 | HMS 压力大/分区过多 | 分区粒度过细 → 合理分区、用 Iceberg 隐藏分区与元数据层裁剪 |
 | 小表 Join 仍很慢 | 没有触发广播 → 提高阈值或 hint |
+
+## 相关阅读
+
+- [大数据笔记：Flink 到湖仓](https://hhb97.github.io/bigdata-notes/)：Flink 核心机制、状态与容错、数据湖与 OLAP 的完整专题
 
 ## 面试追问
 

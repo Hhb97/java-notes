@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [计算机网络, TCP, 重传, RTO, SACK, Nagle, 延迟ACK, keepalive, RST, UDP, QUIC, WebSocket, 内核调优]
 summary: 在已有 TCP 基础之上深入：丢包检测与重传机制（RTO、快速重传、SACK）、Nagle 与延迟 ACK 造成的 40ms 延迟、零窗口与缓冲区/BDP、keepalive 与应用层心跳的配合、RST 的各种来源与排查、UDP 与 QUIC/HTTP3 的取舍、WebSocket/SSE/长轮询、`ss -ti` 读数，以及一份后端服务的内核与应用参数调优清单。
 ---
@@ -250,6 +250,10 @@ ESTAB 0 0 10.0.0.5:51234 10.0.0.8:3306
 | **Netty 水位线、`SO_BACKLOG`、`SO_REUSEPORT`** | 见 [Netty 实战](#/infra/netty-practice) |
 | **重试与幂等** | 重传/超时都可能造成“成功但响应丢失”，写操作必须幂等 |
 | **优雅关闭** | 先停止接收新连接、处理完在途请求再关，避免 RST（见 [发布策略](#/infra/release)） |
+
+## 相关阅读
+
+- [网络笔记：协议到抓包](https://hhb97.github.io/network-notes/)：分层协议、路由、TCP/QUIC 与抓包排障的完整专题
 
 ## 面试追问
 

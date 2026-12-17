@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [InfluxDB, 时序数据库, Telegraf, 降采样, 基数, Java, 批量写入, 选型, TimescaleDB, TDengine, Prometheus]
 summary: InfluxDB 落地实战：整体链路（Telegraf/Kafka → Influx → Grafana）、Java 批量写入与查询（influxdb-client-java）、写入调优（批量、压缩、乱序、背压）、降采样与长期保留（Tasks / Continuous Query）、基数排查与治理、最新值与删除、备份高可用与监控，以及与 Prometheus、TimescaleDB、TDengine、ClickHouse 的选型对比。
 ---

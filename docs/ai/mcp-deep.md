@@ -251,6 +251,7 @@ MCP 把“能做事的接口”交到模型手里，也扩大了攻击面。
 - [Agent 进阶：上下文工程、记忆与多智能体](#/ai/agent-deep)：工具数量与上下文预算
 - [Java 实战：Spring AI 与 LangChain4j](#/ai/spring-ai)：MCP Client/Server 的 Java 集成
 - [认证与授权：OAuth2、OIDC 与 JWT](#/security/auth)：令牌、授权码流程与 scope 设计
+- [AI Agent 笔记：从原理到落地](https://hhb97.github.io/agent-notes/)：Agent 核心循环、工具与 MCP、RAG、评测与安全的完整专题
 
 ## 面试追问
 

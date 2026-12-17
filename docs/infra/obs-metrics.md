@@ -331,6 +331,7 @@ groups:
 ## 相关阅读
 
 - [微服务可观测：Micrometer、链路追踪与排障](#/spring/cloud-observability)：Spring Cloud 中的指标与探针
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
 
 ## 面试追问
 

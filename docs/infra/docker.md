@@ -375,6 +375,7 @@ trivy image --severity HIGH,CRITICAL --exit-code 1 registry.example.com/order-se
 - [容器网络与网络排障：CNI、iptables/IPVS、tcpdump](#/cs/net-debug)：容器网络原理
 - [进程、线程与 CPU 调度](#/cs/os-process)：cgroups、CPU limit 与调度
 - [CI/CD 流水线与 GitOps](#/infra/cicd)：镜像构建、扫描与签名
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
 
 ## 面试追问
 

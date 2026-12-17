@@ -321,6 +321,10 @@ JDK 17 + G1 一次 Young GC 的日志（Region 4MB，省略了时间装饰器）
 4. **Survivor 过小导致提前晋升**：G1 下表现为 Old regions 每次 Young GC 都涨，但 Mixed GC 又能大量回收——说明晋升的是「中年对象」。增大年轻代（G1 调大 `G1NewSizePercent` 或放宽停顿目标）比调 `MaxTenuringThreshold` 更有效。
 5. **用 `jmap -histo:live` 看对象分布**：会触发一次 Full GC，在大堆服务上可能停顿数秒；高峰期改用不带 `live` 的版本或 JFR 的对象统计。
 
+## 相关阅读
+
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
+
 ## 面试追问
 
 > [!QUESTION] 并发标记为什么会漏标？增量更新和 SATB 各有什么代价？

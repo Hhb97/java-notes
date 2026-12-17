@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [DDD, 聚合, 实体, 值对象, 仓储, 领域服务, 领域事件, 充血模型, Spring, JPA]
 summary: DDD 战术设计与 Java 落地：实体与值对象、聚合与聚合根的设计规则（小聚合、只引用 ID、聚合内强一致）、领域服务、仓储、工厂、领域事件、应用服务与事务边界，充血模型对比贫血模型，附订单聚合完整代码、与 MyBatis/JPA 的持久化映射和常见反模式。
 ---
@@ -29,7 +29,7 @@ summary: DDD 战术设计与 Java 落地：实体与值对象、聚合与聚合�
 <text class="tb" x="420" y="76" text-anchor="middle" dominant-baseline="middle">聚合根 Order（实体）</text>
 <text class="ts" x="420" y="94" text-anchor="middle">对外唯一入口 · 守护不变量</text>
 <rect class="b5" x="290" y="116" width="120" height="44" rx="8"/>
-<text class="ts" x="350" y="138" text-anchor="middle" dominant-baseline="middle">OrderLine（内部实体）</text>
+<text class="ts" x="350" y="138" text-anchor="middle" dominant-baseline="middle">OrderLine（内部）</text>
 <rect class="b1" x="430" y="116" width="120" height="44" rx="8"/>
 <text class="ts" x="490" y="138" text-anchor="middle" dominant-baseline="middle">Money / Address</text>
 <text class="ts" x="420" y="190" text-anchor="middle">值对象不可变 · 外部不能直接改内部对象</text>

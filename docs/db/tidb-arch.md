@@ -1,5 +1,5 @@
 ---
-level: 高级
+level: 深入
 tags: [TiDB, NewSQL, TiKV, PD, TiFlash, Raft, Region, Percolator, 分布式事务, HTAP]
 summary: TiDB 的整体架构与原理：为什么出现 NewSQL、计算存储分离（TiDB / TiKV / PD / TiFlash）、数据如何映射成 KV 与 Region、Raft 多副本复制与 Region 调度、基于 Percolator 的分布式事务（2PC、TSO、乐观/悲观）与快照隔离、MVCC 与 GC、SQL 执行与下推、TiFlash 列存与 HTAP。
 ---
@@ -114,7 +114,7 @@ TiDB 把关系表编码成有序的 KV：
 <text class="ts" x="36" y="178">• 过小 → 合并 merge，减少管理开销</text>
 <text class="ts" x="36" y="198">• 每个 Region 3 副本，Raft 组独立：一个 Leader 对外服务</text>
 <text class="ts" x="36" y="218">• Region 数量过多（百万级）→ 心跳与调度压力，需调整大小</text>
-<text class="ts" x="36" y="238">• 按需分裂，天然支持热点切分（热点 Region 负载分裂 load-base split）</text>
+<text class="ts" x="36" y="238">• 按需分裂；热点 Region 可按负载分裂（load-base split）</text>
 <rect class="bg" x="400" y="110" width="380" height="140" rx="10"/>
 <text class="th" x="416" y="134">PD 调度做什么</text>
 <text class="ts" x="416" y="158">• 保持每个 Region 副本数达标（节点故障后在别处补副本）</text>
@@ -242,7 +242,7 @@ TiDB 的事务模型源自 Google **Percolator**：在**不支持跨行事务的
 <line class="l" x1="640" y1="62" x2="660" y2="75" marker-end="url(#arr)"/>
 <rect class="bg" x="20" y="120" width="760" height="136" rx="10"/>
 <text class="th" x="36" y="144">要点</text>
-<text class="ts" x="36" y="166">• 算子下推（Coprocessor）：Selection（过滤）、Aggregation、TopN、Limit 在 TiKV 本地并行执行，只回传少量数据，减少网络与 TiDB 内存</text>
+<text class="ts" x="36" y="166">• 算子下推（Coprocessor）：Selection、Aggregation、TopN、Limit 在 TiKV 本地并行执行，只回传少量数据，减少网络与 TiDB 内存</text>
 <text class="ts" x="36" y="186">• 分布式 Join：Hash Join（TiDB 内）、Index Join、Merge Join；大表 Join 可走 TiFlash MPP（Shuffle/Broadcast Join）</text>
 <text class="ts" x="36" y="206">• 优化器依赖统计信息：数据变化大后要 ANALYZE；统计信息过期会选错计划（与 MySQL/PG 同理，见 SQL 调优）</text>
 <text class="ts" x="36" y="226">• EXPLAIN ANALYZE 看真实执行：算子类型（root / cop[tikv] / mpp[tiflash]）、actRows 与 estRows 偏差、耗时、扫描 Key 数</text>

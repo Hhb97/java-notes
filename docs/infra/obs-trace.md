@@ -269,7 +269,7 @@ try { log.info("create order, amount={}", amount); } finally { MDC.remove("order
 <text class="th" x="516" y="174">Loki + Grafana</text>
 <text class="ts" x="516" y="196">• 只索引标签，正文压缩存对象存储</text>
 <text class="ts" x="516" y="214">• 成本低、与 Prometheus 标签体系一致</text>
-<text class="ts" x="516" y="232">• 查询靠标签缩小范围 + 管道过滤，大范围全文较慢</text>
+<text class="ts" x="516" y="232">• 靠标签缩小范围 + 管道过滤，大范围全文较慢</text>
 <line class="l" x1="440" y1="125" x2="500" y2="80" marker-end="url(#arr)"/>
 <line class="l" x1="440" y1="135" x2="500" y2="195" marker-end="url(#arr)"/>
 </svg>

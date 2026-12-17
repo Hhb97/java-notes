@@ -151,7 +151,7 @@ spring.lifecycle.timeout-per-shutdown-phase: 30s
 <line class="ld" x1="90" y1="54" x2="90" y2="282"/>
 <line class="ld" x1="345" y1="54" x2="345" y2="282"/>
 <line class="ld" x1="620" y1="54" x2="620" y2="282"/>
-<text class="ta" x="40" y="84" text-anchor="start">① Pod 被标记 Terminating</text>
+<text class="ta" x="40" y="70" text-anchor="start">① Pod 被标记 Terminating</text>
 <line class="l" x1="90" y1="100" x2="345" y2="100" marker-end="url(#arr)"/>
 <text class="ts" x="218" y="92" text-anchor="middle">从 Endpoints 摘除（异步传播到各节点）</text>
 <line class="l" x1="90" y1="132" x2="90" y2="132"/>
@@ -296,6 +296,7 @@ Java 进程诊断见 [线上调优与故障排查](#/java/jvm/tuning)，镜像�
 - [DNS 与 CDN：解析流程、缓存与线上坑](#/cs/net-dns)：CoreDNS 与 ndots
 - [微服务可观测：Micrometer、链路追踪与排障](#/spring/cloud-observability)：探针与优雅停机在 Spring Boot 中的配置
 - [微服务体系的演进：Boot 3、虚拟线程与云原生下的取舍](#/spring/cloud-evolution)：治理能力在 SDK、网格与平台间的取舍
+- [Java 运维笔记：部署到排障](https://hhb97.github.io/java-ops-notes/)：JVM 内存与 GC、容器与 K8s 部署、发布回滚、监控告警与排障速查
 
 ## 面试追问
 

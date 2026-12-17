@@ -491,3 +491,5 @@ print(w_t.grad, b_t.grad)          # tensor([-0.4283, -0.2142]) tensor(-0.2142)
 - 微积分线：[函数、极限与连续](#/math/limit)、[导数](#/math/derivative)、[偏导数与梯度](#/math/gradient)、[链式法则与反向传播](#/math/chain-backprop)、[极值与优化](#/math/optimization)、[泰勒展开与二阶信息](#/math/taylor)、[积分与期望](#/math/integral)
 - 线性代数线：[向量](#/math/vectors)、[矩阵](#/math/matrices)、[线性方程组、逆矩阵与秩](#/math/linear-systems)、[正交与投影](#/math/projection)、[特征值与特征向量](#/math/eigen)、[SVD 与低秩](#/math/svd)、[张量、广播与 einsum](#/math/tensors)
 - 站内应用：[MLP](#/aimodel/mlp)、[训练神经网络](#/aimodel/training)、[Transformer](#/aimodel/transformer)、[LLM](#/aimodel/llm)、[概率与信息论入门](#/aimodel/math-prob)
+- [数学笔记：高数到概率](https://hhb97.github.io/math-notes/)：系统讲导数与积分、线性代数、概率，是本页数学部分的完整版
+

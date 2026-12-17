@@ -326,6 +326,10 @@ ON CONFLICT (shop_id, window_start) DO UPDATE SET gmv = EXCLUDED.gmv;
 | Kafka 事务 Sink 失败 `ProducerFenced`/事务超时 | 事务超时小于恢复时间；`transactional.id` 冲突 → 调大事务超时 |
 | Checkpoint 间隔过短导致吞吐下降 | 同步阶段与 IO 开销 → 拉长间隔，`minPause` |
 
+## 相关阅读
+
+- [大数据笔记：Flink 到湖仓](https://hhb97.github.io/bigdata-notes/)：Flink 核心机制、状态与容错、数据湖与 OLAP 的完整专题
+
 ## 面试追问
 
 > [!QUESTION] Flink 的 Checkpoint 机制是怎样的？

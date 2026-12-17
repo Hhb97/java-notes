@@ -32,7 +32,7 @@ summary: DNS 与 CDN 的原理与线上坑：域名解析的完整链路（递�
 <text class="ts" x="285" y="72" text-anchor="middle">③ 系统缓存 · resolv.conf</text>
 <rect class="b5" x="400" y="30" width="170" height="60" rx="8"/>
 <text class="tb" x="485" y="52" text-anchor="middle" dominant-baseline="middle">本地递归 DNS</text>
-<text class="ts" x="485" y="72" text-anchor="middle">④ 运营商/公司/公共 DNS，带缓存</text>
+<text class="ts" x="485" y="72" text-anchor="middle">④ 运营商/公共 DNS，带缓存</text>
 <line class="l" x1="170" y1="60" x2="210" y2="60" marker-end="url(#arr)"/>
 <line class="l" x1="360" y1="60" x2="400" y2="60" marker-end="url(#arr)"/>
 <rect class="b2" x="620" y="20" width="160" height="40" rx="8"/>
@@ -113,7 +113,7 @@ summary: DNS 与 CDN 的原理与线上坑：域名解析的完整链路（递�
 <text class="tb" x="75" y="65" text-anchor="middle" dominant-baseline="middle">用户</text>
 <rect class="b5" x="190" y="30" width="200" height="70" rx="10"/>
 <text class="tb" x="290" y="54" text-anchor="middle" dominant-baseline="middle">CDN 调度（DNS/HTTP）</text>
-<text class="ts" x="290" y="76" text-anchor="middle">cdn.example.com → CNAME → 就近节点 IP</text>
+<text class="ts" x="290" y="76" text-anchor="middle">域名 → CNAME → 就近节点 IP</text>
 <line class="l" x1="130" y1="65" x2="190" y2="65" marker-end="url(#arr)"/>
 <rect class="b3" x="450" y="30" width="150" height="70" rx="10"/>
 <text class="tb" x="525" y="54" text-anchor="middle" dominant-baseline="middle">边缘节点 Edge</text>
@@ -243,6 +243,10 @@ tcpdump -i any -nn udp port 53                # 抓 DNS 包，看是否无应答
 | `dig` 正常但应用失败 | 应用走的是 JVM/libc 缓存、`/etc/hosts`、不同 nameserver 或 IPv6 |
 | 不同地区用户解析到不同 IP 且有的很慢 | 智能解析调度问题、本地 DNS 位置偏差 |
 | 证书/Host 校验失败（用 IP 直连） | TLS SNI 与 Host 头需设置为域名（HTTPDNS 场景常见） |
+
+## 相关阅读
+
+- [网络笔记：协议到抓包](https://hhb97.github.io/network-notes/)：分层协议、路由、TCP/QUIC 与抓包排障的完整专题
 
 ## 面试追问
 

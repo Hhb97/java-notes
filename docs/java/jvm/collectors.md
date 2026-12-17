@@ -182,7 +182,7 @@ void g1_post_write_barrier(oop* field, oop new_val) {
 <text class="ts" x="44" y="245">STW 暂停</text>
 <rect class="b2" x="120" y="234" width="18" height="14" rx="2"/>
 <text class="ts" x="144" y="245">与应用线程并发</text>
-<text class="ts" x="20" y="274">触发：老年代占用 > IHOP（初始 45%，自适应）；Mixed 目标 8 次（G1MixedGCCountTarget），可回收比例 &lt; 5%（G1HeapWastePercent）即停止</text>
+<text class="ts" x="20" y="274">触发：老年代占用 > IHOP（初始 45%，自适应）；Mixed 目标 8 次，可回收比例 &lt; 5% 即停止</text>
 </svg>
 <figcaption>图 2：G1 并发标记周期与 Mixed GC</figcaption>
 </figure>

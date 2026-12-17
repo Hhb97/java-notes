@@ -105,7 +105,7 @@ Cluster（实例）→ Database → Schema → Table
 <text class="ts" x="370" y="155" text-anchor="middle">空闲空间 free space（lower 与 upper 之间）</text>
 <rect class="b2" x="370" y="180" width="330" height="70" rx="0"/>
 <text class="tb" x="535" y="202" text-anchor="middle" dominant-baseline="middle">元组 Tuple ← 从页尾向前增长</text>
-<text class="tm" x="535" y="226" text-anchor="middle">header(23B: xmin xmax cid ctid infomask) | 数据</text>
+<text class="tm" x="535" y="226" text-anchor="middle">header(23B: xmin xmax cid ctid…) | 数据</text>
 <text class="ts" x="40" y="270" text-anchor="start">行指针间接寻址：更新同页元组、HOT 链、VACUUM 整理页面时，外部索引仍指向行指针，不必改动</text>
 </svg>
 <figcaption>图 2：8KB 页的结构，行指针从前向后、元组从后向前，中间是空闲空间</figcaption>

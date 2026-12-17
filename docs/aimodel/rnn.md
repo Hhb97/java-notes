@@ -59,7 +59,7 @@ summary: 用“边读边记笔记”的比喻讲清循环神经网络：为什�
 <text class="tb" x="75" y="90" text-anchor="middle" dominant-baseline="middle">RNN</text>
 <path class="la nf" d="M120 80 C 160 60 160 120 120 100" marker-end="url(#arr-a)"/>
 <text class="ts" x="170" y="96" text-anchor="start">自己连自己</text>
-<text class="th" x="20" y="164">展开：按时间排开（共享同一组权重）</text>
+<text class="th" x="20" y="142">展开：按时间排开（共享同一组权重）</text>
 <rect class="b1" x="30" y="200" width="60" height="36" rx="6"/>
 <text class="tm" x="60" y="218" text-anchor="middle" dominant-baseline="middle">x₁ 我</text>
 <rect class="b1" x="190" y="200" width="60" height="36" rx="6"/>
@@ -342,3 +342,7 @@ print(h_n.shape, c_n.shape)               # (1, 4, 16)   最后一步的隐藏�
 
 > [!QUESTION] 标量 RNN 例子里，第一步的信息为什么会逐步缩小？
 > 每一步隐藏状态被乘上 0.5 左右再进入 tanh，后面输入为 0，没有新信息补充，所以 0.762→0.364→0.180 持续衰减，体现了普通 RNN 的遗忘。
+
+## 相关阅读
+
+- [神经网络笔记与交互演示](https://hhb97.github.io/neural-networks/)：配有可交互的小实验，能直接拖动参数观察训练、卷积、注意力等过程
