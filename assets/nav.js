@@ -94,6 +94,7 @@ window.NAV = [
       {
         title: 'Boot 与 Cloud', children: [
           { title: 'Spring Boot 自动配置与启动', path: 'spring/boot' },
+          { title: 'Spring Boot 4 与 Framework 7：升级路线与破坏性变更', path: 'spring/boot4' },
           { title: 'Spring Cloud 微服务全景', path: 'spring/cloud' }
         ]
       },
