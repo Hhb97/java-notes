@@ -242,7 +242,7 @@ kbd {
 .crumbs a:hover { color: var(--accent); }
 .crumbs .sep { opacity: .5; }
 .doc-head:empty { display: none; }
-.doc-head { padding-bottom: 22px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.doc-head { padding-bottom: 22px; margin-bottom: 8px; border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
 .doc-head h1 { font-size: 34px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -.025em; font-weight: 700; }
 .doc-head .summary { margin: 0 0 16px; font-size: 16.5px; line-height: 1.7; color: var(--text-2); }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: var(--muted); }
@@ -259,7 +259,7 @@ kbd {
 }
 
 /* ============ 正文 ============ */
-.prose { font-size: 15.5px; color: var(--text); }
+.prose { font-size: 15.5px; color: var(--text); overflow-wrap: break-word; }
 .prose > h1:first-child { display: none; }
 .prose h2 {
   font-size: 24px; line-height: 1.35; margin: 2.2em 0 .7em; letter-spacing: -.015em;

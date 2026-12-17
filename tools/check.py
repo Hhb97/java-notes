@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """内容校验：在仓库根目录运行 `python tools/check.py`。
 
-检查项：nav.js 登记的页面是否都有 .md、front matter、单一 H1、SVG 图解规范、站内链接是否有效、
+检查项：nav.js 登记的页面是否都有 .md、front matter（level 只能是 基础/进阶/深入）、单一 H1、SVG 图解规范、站内链接是否有效、
 搜索索引是否与文档同步、docs 下是否存在未登记（孤儿）页面。发现问题时以非零状态退出。
 """
 import json
@@ -29,6 +29,9 @@ for title, p in entries:
     total_chars += len(s)
     if not s.startswith('---\n') and not s.startswith('---\r\n'):
         problems.append(f'{p}: no front matter')
+    lv = re.search(r'^level:\s*(\S+)', s.split('\n---', 1)[0], re.M)
+    if not lv or lv.group(1) not in ('基础', '进阶', '深入'):
+        problems.append(f'{p}: level 必须是 基础 / 进阶 / 深入（样式只定义了这三个），当前为 {lv.group(1) if lv else "缺失"!r}')
     body = re.sub(r'^---[\s\S]*?\r?\n---\r?\n', '', s, count=1)
     body_nocode = re.sub(r'```[\s\S]*?```', '', body)
     h1 = re.findall(r'^# (.+)$', body_nocode, re.M)

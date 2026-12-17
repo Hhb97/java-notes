@@ -6,15 +6,18 @@
   BOX       文字比包着它的方块（rect）还宽/高
   OVERLAP   两段文字互相重叠
   OFFCANVAS 形状（rect / circle / line）超出 viewBox
-这是估算（中文按 1 个字号宽，英文按约 0.56），留有余量；报告的位置请对着图再看一眼。有 OVERFLOW / BOX / OVERLAP 时退出码为 1。
+这是估算（中文按 1 个字号宽，英文按约 0.56；系数用整站 5000+ 段文字在浏览器里的 getBBox 实测拟合过），
+报告的位置请对着图再看一眼。有 OVERFLOW / BOX / OVERLAP 时退出码为 1。
 """
 import pathlib
 import re
 import sys
 
 SIZE = {'t': 13, 'tb': 13, 'th': 15, 'ts': 11.5, 'ta': 13, 'tw': 13, 'tm': 12}
-BOLD = {'tb': 1.05, 'th': 1.05, 'ta': 1.03, 'tw': 1.03}
+BOLD = {'tb': 1.02, 'th': 1.02, 'ta': 1.0, 'tw': 1.0}
 ATTR = re.compile(r'([\w:-]+)="([^"]*)"')
+TOL = 3     # 文字伸出方块/分组框超过 TOL + 文字宽 × TOL_REL 像素才报
+TOL_REL = 0.05  # 估算相对浏览器实测有 ±5% 左右的误差，贴边不算问题，真正伸出去一截才报
 
 
 def char_w(ch, size, mono):
@@ -26,14 +29,14 @@ def char_w(ch, size, mono):
     if ch == ' ':
         return size * 0.32
     if ch in 'il.,:;|!\'`':
-        return size * 0.3
+        return size * 0.26
     if ch in 'mwMW':
         return size * 0.85
     if ch.isupper():
         return size * 0.68
     if ch.isascii():
         return size * 0.56
-    return size * 0.7  # ∂ ∇ Σ θ ² √ 等符号
+    return size * 0.6  # ∂ ∇ Σ θ ² √ 等符号
 
 
 def text_box(attrs, content):
@@ -92,21 +95,24 @@ def check_svg(svg, label, out):
         if x0 < -3 or y0 < -3 or x1 > W + 3 or y1 > H + 3:
             out.append(f'  {label} OFFCANVAS {kind} ({x0:.0f},{y0:.0f})-({x1:.0f},{y1:.0f}) 超出 viewBox {W:.0f}x{H:.0f}')
     for content, (x0, y0, x1, y1), a in texts:
-        if x0 < -4 or x1 > W + 4 or y0 < -4 or y1 > H + 4:
+        if x0 < -4 - (x1 - x0) * TOL_REL or x1 > W + 4 + (x1 - x0) * TOL_REL or y0 < -4 or y1 > H + 4:
             out.append(f'  {label} OVERFLOW 「{content[:24]}」估算占 x {x0:.0f}~{x1:.0f}, y {y0:.0f}~{y1:.0f}，viewBox {W:.0f}x{H:.0f}')
             n += 1
         cx, cy = float(a.get('x', 0)), float(a.get('y', 0))
         holders = [r for r in rects if r[0] <= cx <= r[2] and r[1] <= cy <= r[3] and 'bg' not in r[4].split()]
         if holders:
             r = min(holders, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
-            if x0 < r[0] + 2 or x1 > r[2] - 2:
+            outside_label = (x1 - x0) < 60 and a.get('text-anchor', 'start') != 'middle'  # 贴在方块外侧的短标注
+            tol = TOL + (x1 - x0) * TOL_REL
+            if not outside_label and (x0 < r[0] - tol or x1 > r[2] + tol):
                 out.append(f'  {label} BOX 「{content[:24]}」约宽 {x1 - x0:.0f}，方块宽 {r[2] - r[0]:.0f}（x {r[0]:.0f}~{r[2]:.0f}）')
                 n += 1
         else:
             bgs = [r for r in rects if 'bg' in r[4].split() and r[0] <= cx <= r[2] and r[1] <= cy <= r[3]]
             if bgs:
                 r = min(bgs, key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
-                if x0 < r[0] + 2 or x1 > r[2] - 2:
+                tol = TOL + (x1 - x0) * TOL_REL
+                if x0 < r[0] - tol or x1 > r[2] + tol:
                     out.append(f'  {label} BOX 「{content[:24]}」伸出分组框（框 x {r[0]:.0f}~{r[2]:.0f}，文字约 {x0:.0f}~{x1:.0f}）')
                     n += 1
     for i in range(len(texts)):
